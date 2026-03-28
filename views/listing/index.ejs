@@ -1,0 +1,158 @@
+<% layout('/layouts/boilerplate') -%>
+<link rel="stylesheet" href="/css/index.css">
+
+<!-- <style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.7rem;
+    align-items: center;
+  }
+  .filter {
+    opacity: 0.7;
+    text-align: center;
+    margin-right: 2rem;
+  }
+  .filter:hover {
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .filter p {
+    font-size: 0.8rem;
+  }
+
+  .tax-toggle {
+    font-size: 0.9rem;
+    border: 1px solid black;
+    border-radius: 0.9rem;
+    height: 3rem;
+    width: 11rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-left: 5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tax {
+    display: none;
+  }
+</style> -->
+<div class="menu-wrapper">
+<button class="arrow left">&#8592;</button>
+<div class="filters menu-scroll">
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-fire-flame-curved"></i></div>
+    <p>Trending</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>Rooms</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-city"></i></div>
+    <p>Iconic cities</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Mountains</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Pools</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-brands fa-fort-awesome"></i></div>
+    <p>Castles</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-campground"></i></div>
+    <p>Camping</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-tractor"></i></div>
+    <p>Farms</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-snowman"></i></div>
+    <p>Arctic</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-igloo"></i></i></div>
+    <p>Dome</p>
+  </div>
+  <div class="filter menu-item">
+    <div><i class="fa-solid fa-water"></i></div>
+    <p>Lakes</p>
+  </div>
+  <div class="tax-toggle col-3">
+    <div class="form-check-reverse form-switch">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="switchCheckDefault"
+      />
+      <label class="form-check-label" for="switchCheckDefault"
+        >Total after tax</label
+      >
+    </div>
+  </div>
+</div>
+<button class="arrow right">&#8594;</button>
+</div>
+<div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 mt-3">
+  <%for(let listing of listings) {%>
+  <a href="/listings/<%=listing._id%>" class="listing-link">
+    <div class="card col listing-card">
+      <img
+        src="<%=listing.image.url%>"
+        class="card-img-top"
+        alt="ListingImage"
+        style="height: 20rem"
+      />
+      <div class="card-img-overlay"></div>
+      <div class="card-body">
+        <p class="card-text">
+          <b><%= listing.title %> </b><br />
+          &#8377;<%= listing.price.toLocaleString('en-IN') %>/night
+          <span class="tax">&nbsp;&nbsp; +17% GST</span>
+        </p>
+      </div>
+    </div>
+  </a>
+  <%}%>
+</div>
+
+<script>
+  let taxInfo = document.getElementById("switchCheckDefault");
+  taxInfo.addEventListener("click", () => {
+    let taxlist = document.getElementsByClassName("tax");
+    for (let tax of taxlist) {
+      if (tax.style.display != "inline") {
+        tax.style.display = "inline";
+      } else {
+        tax.style.display = "none";
+      }
+    }
+  });
+  const scrollContainer = document.querySelector('.menu-scroll');
+const leftArrow = document.querySelector('.left');
+const rightArrow = document.querySelector('.right');
+
+leftArrow.onclick = () => scrollContainer.scrollBy({ left: -200, behavior: 'smooth' });
+rightArrow.onclick = () => scrollContainer.scrollBy({ left: 200, behavior: 'smooth' });
+
+// Optional: Hide arrows if no overflow
+function updateArrows() {
+  const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+  leftArrow.style.display = scrollContainer.scrollLeft > 0 ? 'block' : 'none';
+  rightArrow.style.display = scrollContainer.scrollLeft < maxScroll ? 'block' : 'none';
+}
+
+scrollContainer.addEventListener('scroll', updateArrows);
+window.addEventListener('resize', updateArrows);
+updateArrows(); // Initial check
+</script>
