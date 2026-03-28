@@ -1,0 +1,14 @@
+@media (max-width:900px) {
+    .con{
+        margin: auto !important;
+        width: 100% !important;
+    }
+    .listing-card{
+        width: 100% !important;
+    }
+    .showreview{
+        width: 100% !important;
+        margin: auto !important;
+        /* margin-bottom: 2% !important; */
+    }
+}
